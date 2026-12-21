@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosa — боулы в риштанской пиале, Ташкент (концепт)</title>
+<meta name="description" content="Концепт-сайт вымышленного боул-бара в Ташкенте: блюда в риштанской пиале и сборщик своего боула с весами.">
+<meta property="og:title" content="Kosa — боулы в риштанской пиале (концепт)">
+<meta property="og:description" content="OSH, KOFTA, BALIQ, NOKHAT. Соберите свою косу: шесть секторов и весы на прилавке.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/kosa-bowl-concept/promo/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efb021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2718%27 fill=%27%23efb021%27 stroke=%27%231f3c9c%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Kosa"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="11"/><path d="M20 2v7M20 31v7M2 20h7M31 20h7M7.3 7.3l5 5M27.7 27.7l5 5M32.7 7.3l-5 5M12.3 27.7l-5 5"/></svg>kosa</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#hero" data-t="navMenu">Меню</a>
+    <a href="#build" data-t="navBuild">Собрать</a>
+    <a href="#kosa" data-t="navKosa">Пиала</a>
+    <a href="#where" data-t="navWhere">Где мы</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button>
+  </div>
+  <a class="tray" href="#order"><span data-t="tray">Поднос</span> <b id="tray-n">0</b></a>
+</header>
+
+<main id="main">
+  <!-- 1. Dishes: sticky stage, the kosa changes dish as you scroll -->
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Kosa menu">
+    <div class="stage" id="stage">
+      <div class="bg" id="bg"></div>
+      <div class="spill" id="spill"></div>
+      <div class="plate">
+        <svg class="ring" id="ring" viewBox="-500 -500 1000 1000" aria-hidden="true">
+          <defs><path id="circ" d="M0,-400 a400,400 0 1,1 0,800 a400,400 0 1,1 0,-800"/></defs>
+          <text><textPath href="#circ" id="ring-t" textLength="2500" lengthAdjust="spacing">OSH ✺ OSH ✺ OSH ✺ OSH ✺</textPath></text>
+        </svg>
+        <div class="bowl-wrap" id="bowl-wrap">
+          <img class="bowl" id="bowl-a" src="img/osh.webp" alt="" width="1000" height="1000">
+          <img class="bowl" id="bowl-b" src="img/kofta.webp" alt="" width="1000" height="1000">
+        </div>
+        <div class="flies" id="flies" aria-hidden="true"></div>
+      </div>
+      <div class="dish" id="dish" aria-live="polite">
+        <p class="count"><b id="d-i">01</b> / 04</p>
+        <h1 class="d-word" id="d-word">OSH</h1>
+        <p class="d-lead" id="d-lead"></p>
+        <p class="d-text" id="d-text"></p>
+        <ul class="chips" id="d-chips"></ul>
+        <div class="d-buy">
+          <div class="size" role="radiogroup" aria-label="Size">
+            <button type="button" role="radio" aria-checked="true" data-size="0" data-t="regular">Обычная</button>
+            <button type="button" role="radio" aria-checked="false" data-size="1" data-t="large">Большая</button>
+          </div>
+          <p class="meta" id="d-meta"></p>
+        </div>
+        <button type="button" class="add" id="d-add"><span id="d-add-t">На поднос</span><b id="d-price"></b></button>
+      </div>
+      <div class="dnav">
+        <button type="button" class="arrow" id="prev" data-ta="prev" aria-label="Предыдущий боул">←</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="arrow" id="next" data-ta="next" aria-label="Следующий боул">→</button>
+      </div>
+      <p class="hint" data-t="scrollHint">Листайте — пиала сменит блюдо</p>
+    </div>
+  </section>
+
+  <!-- 2. How it works: the bowl as six sectors -->
+  <section class="how" id="how">
+    <svg class="sectors" viewBox="-110 -110 220 220" aria-hidden="true" id="sectors">
+      <circle r="104" class="s-rim"/><circle r="88" class="s-in"/>
+      <g id="s-lines"></g>
+    </svg>
+    <div>
+      <h2 data-t="howT">Как это устроено</h2>
+      <ol class="how-list" id="how-list"></ol>
+    </div>
+  </section>
+
+  <!-- 3. Builder -->
+  <section class="build" id="build">
+    <div class="b-head">
+      <h2 data-t="buildT">Соберите свою косу</h2>
+      <p data-t="buildL"></p>
+    </div>
+    <div class="b-grid">
+      <div class="shelf">
+        <h3 data-t="baseT">Основа</h3>
+        <div class="bases" id="bases" role="radiogroup"></div>
+        <h3 data-t="topT">Начинка</h3>
+        <ul class="ings" id="ings"></ul>
+      </div>
+      <div class="counter">
+        <div class="b-bowl" id="b-bowl">
+          <img id="b-base" src="img/base-rice.webp" alt="" width="1000" height="1000">
+          <div class="b-tops" id="b-tops"></div>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <svg viewBox="-120 -120 240 140" class="dial">
+            <path d="M-100 0 A100 100 0 0 1 100 0" class="d-arc"/>
+            <g id="ticks"></g>
+            <line x1="0" y1="0" x2="0" y2="-86" id="needle"/>
+            <circle r="7" class="d-hub"/>
+          </svg>
+          <p class="readout"><b id="w-g">0</b> <span data-t="g">г</span></p>
+        </div>
+        <p class="b-msg" id="b-msg" role="status"></p>
+      </div>
+      <div class="receipt" aria-label="Receipt">
+        <p class="r-h"><span data-t="receipt">Чек</span><span id="r-time"></span></p>
+        <ol class="r-lines" id="r-lines"></ol>
+        <p class="r-total"><span data-t="total">Итого</span><b id="r-sum">0</b></p>
+        <p class="r-kcal" id="r-kcal"></p>
+        <div class="r-act">
+          <button type="button" class="ghost" id="b-clear" data-t="clear">Очистить</button>
+          <button type="button" class="add sm" id="b-add" data-t="addBowl">Положить на поднос</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Kitchen timeline -->
+  <section class="kitchen" id="kitchen">
+    <h2 data-t="kitchenT">До того, как мы откроемся</h2>
+    <ol class="k-list" id="k-list"></ol>
+  </section>
+
+  <!-- 5. The kosa itself -->
+  <section class="kosa" id="kosa">
+    <div class="k-img"><img src="img/empty.webp" alt="" width="1000" height="1000" id="k-plate" loading="lazy"><span data-t="kosaNote">Боул подают в этой пиале</span></div>
+    <div class="k-copy">
+      <h2 data-t="kosaT">Пиала из Риштана</h2>
+      <p data-t="kosaL"></p>
+      <p class="minus">−10%</p>
+    </div>
+  </section>
+
+  <!-- 6. All four as a strip -->
+  <section class="strip" id="strip" aria-label="Menu">
+    <ul id="strip-l"></ul>
+  </section>
+
+  <!-- 7. Where -->
+  <section class="where" id="where">
+    <h2 data-t="whereT">Где нас найти</h2>
+    <ul class="w-list" id="w-list"></ul>
+  </section>
+
+  <!-- 8. Order (demo) -->
+  <section class="order" id="order">
+    <div>
+      <h2 data-t="orderT">Заберите без очереди</h2>
+      <p data-t="orderL"></p>
+      <ul class="tray-list" id="tray-list"></ul>
+    </div>
+    <form id="o-form" novalidate>
+      <fieldset><legend data-t="point">Точка</legend><div class="opts" id="o-points"></div></fieldset>
+      <fieldset><legend data-t="time">Время</legend><div class="opts" id="o-times"></div></fieldset>
+      <label class="field"><span data-t="name">Имя</span><input id="o-name" autocomplete="given-name" required></label>
+      <button type="submit" class="add sm" data-t="send">Оформить</button>
+      <p class="note" data-t="demo">Это демо: заказ никуда не отправляется.</p>
+      <p class="ok" id="o-ok" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-t="foot1"></p>
+  <p data-t="foot2"></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
